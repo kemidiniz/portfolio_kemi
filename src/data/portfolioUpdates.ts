@@ -14,6 +14,23 @@ export const personalProjects: ProjectItem[] = [
     tools: ["Vibe coding", "IA generativa", "React", "Supabase", "Vercel"],
   },
   {
+    id: "aliadas", title: "aliadas: conexões profissionais entre mulheres",
+    category: "dados-ia", categoryLabel: "Produto digital & IA", year: "2026",
+    tagline: "MVP que conecta universitárias e profissionais para conversas de carreira, com recomendação por habilidades apoiada por IA.",
+    image: "/assets/projects/aliadas.webp", role: "Concepção do produto & construção com IA",
+    clientOrContext: "Projeto autoral",
+    overview: "A aliadas é um MVP de conexões profissionais entre mulheres universitárias e profissionais de qualquer área, incluindo mulheres cis e trans e pessoas não binárias. A proposta é facilitar uma conversa profissional útil, sem ser rede social, terapia ou mentoria formal.",
+    challenge: "Ajudar quem está começando a encontrar a pessoa certa para uma conversa de carreira, protegendo dados pessoais e mantendo a decisão nas mãos das participantes.",
+    solution: "Jornada curta: perfil em uma página, objetivo escrito, sugestão de habilidades pelo Gemini com confirmação humana, indicação de uma pessoa, convite revisado pela usuária e aceite mútuo antes de liberar canais externos (LinkedIn, WhatsApp, e-mail ou Meet). A IA recebe apenas objetivo e habilidades, sem nomes ou contatos; sem IA, uma regra determinística assume. Construído com React, TypeScript, Supabase (RLS e Edge Functions) e publicado na Vercel. Acesse: https://aliadas-indol.vercel.app",
+    results: [
+      "MVP publicado na Vercel com cadastro, perfil, convites e avaliação das conversas.",
+      "Recomendação por habilidades com Gemini, plano B sem IA e limites de uso para operar sem custos.",
+      "Privacidade por padrão: regras de acesso no banco e contatos liberados só após aceite mútuo.",
+      "Painel administrativo com métricas, consumo da IA e exportações para validação.",
+    ],
+    tools: ["Vibe coding", "Gemini", "React", "TypeScript", "Supabase", "Vercel"],
+  },
+  {
     id: "agente-gi", title: "Agente Gi: inglês com IA",
     category: "dados-ia", categoryLabel: "IA & Aprendizagem", year: "2026",
     tagline: "Agente de IA criado no Gemini para apoiar meus estudos de inglês.",
