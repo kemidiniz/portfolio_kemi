@@ -134,7 +134,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
     await page.keyboard.press("Escape"); await expect(dialog).toHaveCount(0); await expect(trigger).toBeFocused();
     await navigate(page, "Projetos");
     await expect(page.locator(".featured-project")).toHaveCount(0);
-    await expect(page.locator(".carousel-originals .project-card")).toHaveCount(7);
+    await expect(page.locator(".carousel-originals .project-card")).toHaveCount(8);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole("button", { name: "Meu portfólio", exact: true }).click();
     await expect(page.getByRole("dialog")).toContainText("Minha primeira experiência com vibe coding");

@@ -84,6 +84,9 @@ test("personal introduction leads the desktop cover and project covers load with
   const gi = page.locator('.carousel-originals [data-project-id="agente-gi"]');
   await expect(gi).toContainText("2026");
   await expect(gi.locator("img")).toHaveAttribute("src", "/assets/projects/agente-gi.webp");
+  const aliadas = page.locator('.carousel-originals [data-project-id="aliadas"]');
+  await expect(aliadas).toContainText("aliadas");
+  await expect(aliadas.locator("img")).toHaveAttribute("src", "/assets/projects/aliadas.webp");
   await gi.scrollIntoViewIfNeeded();
   await gi.locator("img").evaluate((img: HTMLImageElement) => img.decode());
   await page.locator('.carousel-originals [data-project-id="portfolio-kemi"]').scrollIntoViewIfNeeded();
@@ -138,8 +141,8 @@ test("failed clipboard operation keeps the curriculum available and reports the 
 test("balanced carousel preserves the portfolio process and all catalogue filters", async ({ page }) => {
   await open(page); await navigate(page, "Projetos");
   await expect(page.locator(".featured-project")).toHaveCount(0);
-  await expect(page.locator(".carousel-originals .project-card")).toHaveCount(7);
-  await expect(page.getByRole("status")).toHaveText("7 projetos");
+  await expect(page.locator(".carousel-originals .project-card")).toHaveCount(8);
+  await expect(page.getByRole("status")).toHaveText("8 projetos");
   const opener = page.getByRole("button", { name: "Meu portfólio", exact: true });
   await opener.click();
   const dialog = page.getByRole("dialog");
@@ -151,10 +154,13 @@ test("balanced carousel preserves the portfolio process and all catalogue filter
   await expect(opener).toBeFocused();
   await page.getByRole("button", { name: "Dados & IA", exact: true }).click();
   await expect(page.locator(".featured-project")).toHaveCount(0);
-  await expect(page.locator(".carousel-originals .project-card")).toHaveCount(3);
-  await expect(page.getByRole("status")).toHaveText("3 projetos");
+  await expect(page.locator(".carousel-originals .project-card")).toHaveCount(4);
+  await expect(page.getByRole("status")).toHaveText("4 projetos");
   await page.getByRole("button", { name: "Agente Gi: inglês com IA", exact: true }).click();
   await expect(page.getByRole("link", { name: "Abrir Agente Gi no Gemini" })).toHaveAttribute("href", /gemini.google.com\/gem\//);
+  await page.getByRole("button", { name: "Fechar projeto", exact: true }).click();
+  await page.getByRole("button", { name: "aliadas: conexões profissionais entre mulheres", exact: true }).click();
+  await expect(page.getByRole("link", { name: "Abrir link do projeto" })).toHaveAttribute("href", "https://aliadas-indol.vercel.app");
 });
 
 for (const viewport of [{ width: 320, height: 844 }, { width: 768, height: 320 }, { width: 720, height: 450 }]) {
